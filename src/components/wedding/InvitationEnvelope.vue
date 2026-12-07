@@ -24,7 +24,7 @@ onUnmounted(() => clearTimeout(openingTimer))
 </script>
 
 <template>
-  <section class="invitation-envelope" :class="{ 'is-opening': opening }" aria-label="Wedding invitation envelope">
+  <section class="invitation-envelope" :class="{ 'is-opening': opening }" aria-label="Invitation envelope">
     <div class="envelope-bottom">
       <svg class="envelope-botanical envelope-botanical-bottom" viewBox="0 0 180 300" aria-hidden="true">
         <path :d="botanicalStem" fill="none" />
@@ -46,7 +46,7 @@ onUnmounted(() => clearTimeout(openingTimer))
       class="envelope-trigger"
       :disabled="opening"
       :aria-busy="opening"
-      aria-label="Open wedding invitation"
+      aria-label="Open invitation"
       aria-describedby="envelope-help"
       @click="openInvitation"
     >

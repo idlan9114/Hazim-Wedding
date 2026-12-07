@@ -62,8 +62,8 @@ async function submit() {
     name.value = ''
     message.value = ''
     status.value = live
-      ? 'Thank you! Your wish has been saved and shared with the couple.'
-      : 'Your demo wish is visible on this page only. It will disappear when you reload and has not been sent to the couple.'
+      ? 'Thank you! Your wish has been saved and shared with the family.'
+      : 'Your demo wish is visible on this page only. It will disappear when you reload and has not been sent to the family.'
     await nextTick()
     wishesList.value?.scrollTo({ top: 0, behavior: 'auto' })
   } catch {
@@ -78,7 +78,7 @@ async function submit() {
       <div class="mx-auto max-w-xl text-center">
         <p class="eyebrow mb-4">Words we will treasure</p>
         <h2 id="wishes-title" class="section-title">A little love from you</h2>
-        <p id="wish-demo" class="mt-5 text-sm leading-7 text-muted">{{ live ? 'Leave a little love for the couple. Your name and message will be visible to other guests.' : 'Demo guest book. Example wishes are shown below. New wishes stay in memory on this page and disappear on reload; nothing is permanently saved or sent.' }}</p>
+        <p id="wish-demo" class="mt-5 text-sm leading-7 text-muted">{{ live ? 'Leave a little love for the family. Your name and message will be visible to other guests.' : 'Demo guest book. Example wishes are shown below. New wishes stay in memory on this page and disappear on reload; nothing is permanently saved or sent.' }}</p>
         <p class="mt-3 text-sm leading-7 text-muted" lang="ms">
           Sebarang sumbangan boleh diberikan
           <a :href="wedding.contribution.formUrl" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center font-medium text-teal underline underline-offset-4 hover:text-teal-deep">di sini<span class="sr-only"> (dibuka dalam tab baharu)</span></a>.
@@ -87,7 +87,7 @@ async function submit() {
       <div class="mx-auto mt-10 grid max-w-5xl items-start gap-8 lg:grid-cols-2">
         <form ref="form" class="min-w-0 border border-teal/20 bg-paper p-6 sm:p-8" novalidate aria-describedby="wish-demo" @submit.prevent="submit">
           <label for="wish-name" class="form-label">Your name <span aria-hidden="true">*</span></label><input id="wish-name" v-model="name" autocomplete="name" maxlength="80" required class="form-input" placeholder="Your name" :aria-invalid="!!nameError" :aria-describedby="nameError ? 'wish-name-error' : undefined" /><p v-if="nameError" id="wish-name-error" class="form-error">{{ nameError }}</p>
-          <label for="wish-message" class="form-label mt-5">Your wish for the couple <span aria-hidden="true">*</span></label><textarea id="wish-message" v-model="message" rows="4" maxlength="300" required class="form-input resize-y" placeholder="Leave a little love…" :aria-invalid="!!messageError" :aria-describedby="messageError ? 'wish-message-error wish-count' : 'wish-count'"></textarea><p v-if="messageError" id="wish-message-error" class="form-error">{{ messageError }}</p><p id="wish-count" class="mt-2 text-right text-[10px] text-muted">{{ message.length }} / 300 characters</p>
+          <label for="wish-message" class="form-label mt-5">Your wish for the family <span aria-hidden="true">*</span></label><textarea id="wish-message" v-model="message" rows="4" maxlength="300" required class="form-input resize-y" placeholder="Leave a little love…" :aria-invalid="!!messageError" :aria-describedby="messageError ? 'wish-message-error wish-count' : 'wish-count'"></textarea><p v-if="messageError" id="wish-message-error" class="form-error">{{ messageError }}</p><p id="wish-count" class="mt-2 text-right text-[10px] text-muted">{{ message.length }} / 300 characters</p>
           <button type="submit" class="button button-primary mt-5 w-full" :disabled="saving" :aria-busy="saving">{{ saving ? 'Sending…' : live ? 'Send wish' : 'Add a demo wish' }} <WeddingIcon name="heart" :size="16" /></button>
           <p v-if="submitError" role="alert" class="form-error">{{ submitError }}</p>
           <p role="status" aria-live="polite" aria-atomic="true" class="form-status" :class="{ 'mt-5': status }">{{ status }}</p>
@@ -98,7 +98,7 @@ async function submit() {
             <p role="status">{{ loadError || connectionError }}</p>
             <button v-if="canRefresh" type="button" class="mt-2 inline-flex min-h-11 items-center text-teal underline" :disabled="loading" @click="refreshWishes">Refresh wishes</button>
           </div>
-          <p v-if="live && !loading && !loadError && !wishes.length" class="border border-teal/15 bg-paper/75 p-6 font-display text-xl leading-relaxed">Be the first to leave a wish for the couple.</p>
+          <p v-if="live && !loading && !loadError && !wishes.length" class="border border-teal/15 bg-paper/75 p-6 font-display text-xl leading-relaxed">Be the first to leave a wish for the family.</p>
           <p v-if="wishes.length > visibleWishCount" id="wishes-scroll-hint" class="sr-only">Scroll to read more wishes</p>
           <div ref="wishesList" class="wishes-list grid content-start gap-4" :style="{ maxHeight: wishesListMaxHeight }" role="region" aria-label="Guest wishes" :aria-describedby="wishes.length > visibleWishCount ? 'wishes-scroll-hint' : undefined" :tabindex="wishes.length > visibleWishCount ? 0 : undefined">
             <article v-for="wish in wishes" :key="wish.id" class="wish-card border border-teal/15 bg-paper/75 p-6 sm:p-7">

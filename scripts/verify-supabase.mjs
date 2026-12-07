@@ -155,7 +155,7 @@ try {
   const readsBeforeSave = readCount
   failWrite = false
   await first.getByRole('button', { name: 'Send wish', exact: true }).click()
-  await first.getByText('Thank you! Your wish has been saved and shared with the couple.', { exact: true }).waitFor()
+  await first.getByText('Thank you! Your wish has been saved and shared with the family.', { exact: true }).waitFor()
   await second.getByText('Persistent Guest', { exact: true }).waitFor()
   assert.equal(readCount, readsBeforeSave, 'Saving and receiving a new wish must not re-download the list')
   assert.equal(await first.locator('#wish-name').inputValue(), '')

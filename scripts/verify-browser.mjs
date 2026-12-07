@@ -38,49 +38,11 @@ try {
   await page.setViewportSize({ width: 390, height: 900 })
 
   const rsvp = page.getByRole('link', { name: 'Sahkan kehadiran', exact: true })
-  assert.equal(await rsvp.getAttribute('href'), 'https://docs.google.com/forms/d/e/1FAIpQLSdd8ZgpwYWRtRDrX7WBDE8Ka8WrJxWWmeBkaHgtiiEd91kuSw/viewform?pli=1')
+  assert.equal(await rsvp.getAttribute('href'), 'https://docs.google.com/forms/d/e/1FAIpQLSdMUU3C-cvtM4g5oDwJ2BPG4R7Ksy-7fuYxc22Gp2fCuUkLeg/closedform')
   assert.equal(await rsvp.getAttribute('target'), '_blank')
   assert.equal(await rsvp.getAttribute('rel'), 'noopener noreferrer')
   assert.equal(await page.locator('#rsvp form, #rsvp input, #rsvp select, #rsvp textarea').count(), 0)
   add('RSVP links to the supplied Google Form in a new tab')
-
-  await page.getByRole('button', { name: 'Add a demo wish' }).click()
-  assert.equal(await page.locator('#wish-name-error').isVisible(), true)
-  assert.equal(await page.locator('#wish-message-error').isVisible(), true)
-  await page.locator('#wish-name').fill('Temporary Demo Guest')
-  await page.locator('#wish-message').fill('Wishing you love! <script>throw new Error("unsafe")</script>')
-  await page.getByRole('button', { name: 'Add a demo wish' }).click()
-  assert.match(await page.locator('.wish-card').first().innerText(), /<script>/)
-  assert.match(await page.locator('.wish-card').first().innerText(), /This page only/i)
-  for (let index = 0; index < 4; index++) {
-    await page.locator('#wish-name').fill(`Scrolling Guest ${index + 1}`)
-    await page.locator('#wish-message').fill('Wishing you a lifetime of happiness together! '.repeat(index + 1))
-    await page.getByRole('button', { name: 'Add a demo wish' }).click()
-  }
-  await page.waitForFunction(() => {
-    const list = document.querySelector('.wishes-list')
-    return list && list.scrollHeight > list.clientHeight && list.scrollTop === 0
-  })
-  const visibleWishes = await page.locator('.wishes-list').evaluate(list => {
-    const viewport = list.getBoundingClientRect()
-    return [...list.querySelectorAll('.wish-card')].filter(card => {
-      const bounds = card.getBoundingClientRect()
-      return bounds.top >= viewport.top - 1 && bounds.bottom <= viewport.bottom + 1
-    }).length
-  })
-  assert.equal(visibleWishes, 2)
-  await page.locator('.wishes-list').focus()
-  await page.keyboard.press('End')
-  await page.waitForFunction(() => {
-    const list = document.querySelector('.wishes-list')
-    return list && Math.abs(list.scrollHeight - list.clientHeight - list.scrollTop) <= 1
-  })
-  add('Two wish cards fit in the list and older wishes remain reachable by keyboard scrolling')
-  await page.reload()
-  await openInvitation(page)
-  await page.getByRole('heading', { level: 1 }).waitFor()
-  assert.equal(await page.getByText('Temporary Demo Guest', { exact: true }).count(), 0)
-  add('Guest wishes validate, render text safely, and disappear after reload')
 
   assert.equal(await page.locator('audio, .music-control').count(), 0)
   add('Demo music controls and audio are absent')
@@ -105,13 +67,13 @@ try {
   const tsOriginal = await readFile(tsPath, 'utf8')
   const cssOriginal = await readFile(cssPath, 'utf8')
   try {
-    assert.ok(vueOriginal.includes('A beautiful beginning.'))
-    await writeFile(vuePath, vueOriginal.replace('A beautiful beginning.', 'HMR Vue verification.'))
+    assert.ok(vueOriginal.includes('Majlis Doa Selamat'))
+    await writeFile(vuePath, vueOriginal.replace('Majlis Doa Selamat', 'HMR Vue verification.'))
     await page.getByText('HMR Vue verification.', { exact: false }).waitFor()
     await checkToken()
     add('Saving a Vue template automatically updates Chrome without refreshing')
     await writeFile(vuePath, vueOriginal)
-    await page.getByText('A beautiful beginning.', { exact: false }).waitFor()
+    await page.getByText('Majlis Doa Selamat', { exact: true }).waitFor()
 
     assert.match(tsOriginal, /closingMessage: '[^']+'/)
     await writeFile(tsPath, tsOriginal.replace(/closingMessage: '[^']+'/, "closingMessage: 'HMR TypeScript verification.'"))
@@ -131,13 +93,13 @@ try {
     await writeFile(cssPath, cssOriginal)
   }
   await page.waitForFunction(() => getComputedStyle(document.body).getPropertyValue('--hmr-verification').trim() === '')
-  await page.clock.install({ time: new Date('2026-12-11T19:29:58+08:00') })
+  await page.clock.install({ time: new Date('2026-12-25T23:59:58+08:00') })
   await page.reload()
   await openInvitation(page)
   await page.clock.runFor(3000)
-  assert.equal(await page.getByRole('heading', { name: 'Our forever has begun' }).isVisible(), true)
+  assert.equal(await page.getByRole('heading', { name: 'Hari majlis telah tiba' }).isVisible(), true)
   assert.match(await page.getByRole('timer').innerText(), /00/)
-  add('Expired countdown stops at zero and shows the wedding celebration message')
+  add('Expired countdown stops at zero and shows the celebration message')
 
   const launch = JSON.parse(await readFile(new URL('../.vscode/launch.json', import.meta.url), 'utf8'))
   assert.equal(launch.configurations[0].type, 'pwa-chrome')

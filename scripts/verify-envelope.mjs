@@ -31,7 +31,7 @@ try {
   page.on('pageerror', error => errors.push(error.message))
   page.on('request', request => { if (new URL(request.url()).hostname.endsWith('.supabase.co')) databaseRequests++ })
   await page.goto(origin)
-  const envelope = page.getByRole('button', { name: 'Open wedding invitation', exact: true })
+  const envelope = page.getByRole('button', { name: 'Open invitation', exact: true })
   await envelope.waitFor()
   assert.equal(await page.locator('#main-content, footer').count(), 0)
 
@@ -80,7 +80,7 @@ try {
   const touch = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' })
   const touchPage = await touch.newPage()
   await touchPage.goto(origin)
-  await touchPage.getByRole('button', { name: 'Open wedding invitation', exact: true }).tap()
+  await touchPage.getByRole('button', { name: 'Open invitation', exact: true }).tap()
   await touchPage.locator('#main-content').waitFor({ state: 'visible' })
   await touch.close()
   await page.reload()

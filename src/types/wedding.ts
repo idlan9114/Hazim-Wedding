@@ -1,7 +1,7 @@
 export interface Person {
   firstName: string
   fullName: string
-  role: 'The groom' | 'The bride'
+  role: string
   parents: string[]
   note: string
 }
@@ -9,8 +9,6 @@ export interface Person {
 export interface WeddingEvent {
   id: string
   title: string
-  time: string
-  startsAt: string
 }
 
 export interface GalleryPhoto {
@@ -38,6 +36,8 @@ export interface WeddingContact {
 
 export interface WeddingConfig {
   isDemo: boolean
+  title: string
+  childName: string
   groom: Person
   bride: Person
   date: string
@@ -48,7 +48,7 @@ export interface WeddingConfig {
   invitation: { greeting: string; message: string; quote: string; quoteAttribution: string }
   events: WeddingEvent[]
   venue: { name: string; address: string; mapUrl: string; note: string }
-  rsvp: { deadline: string; formUrl: string }
+  rsvp: { deadline: string | null; formUrl: string }
   contribution: { formUrl: string }
   contacts: WeddingContact[]
   gallery: GalleryPhoto[]

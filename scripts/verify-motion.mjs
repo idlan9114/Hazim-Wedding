@@ -38,57 +38,10 @@ try {
   assert.equal(await page.locator('footer').evaluate(node => node.classList.contains('reveal-pending')), true)
   console.log('PASS The hero and date badge are immediately visible as the envelope opens')
 
-  const events = page.locator('#celebration')
-  const firstCard = events.locator('.event-card').first()
-  const lastCard = events.locator('.event-card').last()
-  await firstCard.scrollIntoViewIfNeeded()
-  await page.waitForFunction(() => document.querySelector('#celebration').classList.contains('is-revealed'))
-  await page.waitForFunction(() => document.querySelector('#celebration .event-card').classList.contains('is-revealed'))
-  await page.waitForFunction(() => document.querySelector('#celebration').getAnimations({ subtree: true }).every(animation => animation.playState === 'finished'))
-  assert.equal(await lastCard.evaluate(node => node.classList.contains('reveal-pending')), true, 'Cards below the viewport should wait until guests reach them')
-  assert.equal(await firstCard.evaluate(node => getComputedStyle(node).transitionDuration), '1.4s, 1.4s')
-  await firstCard.evaluate(node => {
-    node.dataset.replays = '0'
-    node.addEventListener('transitionrun', () => { node.dataset.replays = String(Number(node.dataset.replays) + 1) })
-  })
-  await page.locator('#home').scrollIntoViewIfNeeded()
-  await firstCard.scrollIntoViewIfNeeded()
-  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
-  assert.equal(await firstCard.getAttribute('data-replays'), '0')
-  for (const card of await events.locator('.event-card').all()) {
-    await card.scrollIntoViewIfNeeded()
-    await card.evaluate(node => new Promise(resolve => {
-      if (node.classList.contains('is-revealed')) { resolve(); return }
-      const observer = new MutationObserver(() => {
-        if (node.classList.contains('is-revealed')) { observer.disconnect(); resolve() }
-      })
-      observer.observe(node, { attributes: true, attributeFilter: ['class'] })
-    }))
-  }
-  await page.waitForFunction(() => document.querySelector('#celebration').getAnimations({ subtree: true }).every(animation => animation.playState === 'finished'))
-  assert.equal(await lastCard.evaluate(node => getComputedStyle(node).opacity), '1')
-  await events.screenshot({ path: '.verification/motion-schedule-390.png' })
-  console.log('PASS Slower 1.4-second card reveals wait for each card to enter view and run once')
-
   await page.locator('#rsvp a').focus()
   assert.equal(await page.locator('#rsvp').evaluate(node => getComputedStyle(node).opacity), '1')
   assert.equal(await page.getByRole('link', { name: 'Sahkan kehadiran', exact: true }).getAttribute('target'), '_blank')
   console.log('PASS Keyboard focus reveals content immediately and RSVP remains accessible')
-
-  for (let index = 0; index < 3; index++) {
-    await page.locator('#wish-name').fill('Animation Guest ' + index)
-    await page.locator('#wish-message').fill('Semoga berbahagia hingga ke syurga. '.repeat(index + 1))
-    await page.getByRole('button', { name: 'Add a demo wish', exact: true }).click()
-  }
-  await page.waitForFunction(() => {
-    const list = document.querySelector('.wishes-list')
-    const cards = list.querySelectorAll('.wish-card')
-    return Math.abs(list.clientHeight - (cards[1].getBoundingClientRect().bottom - cards[0].getBoundingClientRect().top)) <= 1
-  })
-  await page.locator('.wishes-list').focus()
-  await page.keyboard.press('End')
-  await page.waitForFunction(() => document.querySelector('.wishes-list').scrollTop > 0)
-  console.log('PASS New-card fades preserve form submission and the independent two-card scrolling area')
 
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 1000 })

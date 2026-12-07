@@ -9,7 +9,6 @@ import CountdownTimer from '../components/wedding/CountdownTimer.vue'
 import EventDetails from '../components/wedding/EventDetails.vue'
 import VenueSection from '../components/wedding/VenueSection.vue'
 import RSVPForm from '../components/wedding/RSVPForm.vue'
-import GuestWishes from '../components/wedding/GuestWishes.vue'
 import ContactSection from '../components/wedding/ContactSection.vue'
 import ClosingSection from '../components/wedding/ClosingSection.vue'
 
@@ -37,7 +36,6 @@ async function openInvitation() {
       <EventDetails v-reveal />
       <VenueSection v-reveal />
       <RSVPForm v-reveal />
-      <GuestWishes v-reveal />
       <ContactSection v-reveal />
     </main>
     <ClosingSection v-reveal />

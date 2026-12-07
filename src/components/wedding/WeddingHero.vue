@@ -10,9 +10,12 @@ const sealYear = new Intl.DateTimeFormat('en-GB', { year: 'numeric', timeZone: w
 <template>
   <section id="home" class="hero-section page-shell grid items-center py-12 gap-10 md:grid-cols-2 md:gap-12" aria-labelledby="hero-title">
     <div class="hero-copy text-center md:text-left">
-      <p class="mb-2 font-display text-2xl italic text-muted">We're getting married</p>
-      <h1 id="hero-title" class="hero-names my-5 font-display font-normal leading-[0.98] tracking-[-0.055em]">{{ wedding.groom.firstName }}<span class="block py-2 font-display text-[0.54em] italic text-teal">&</span>{{ wedding.bride.firstName }}</h1>
-      <p class="mx-auto mt-7 max-w-xs text-sm leading-7 text-muted md:mx-0">A beautiful beginning.<br />A lifetime of love. A day to share with you.</p>
+      <p class="mb-2 font-display text-2xl italic text-muted">Majlis Doa Selamat</p>
+      <h1 id="hero-title" class="my-5 font-display text-[clamp(2.5rem,5.5vw,4rem)] font-normal leading-[1.2] tracking-[-0.035em]">
+        <span class="block">{{ wedding.groom.firstName }} {{ wedding.bride.firstName }}</span>
+        <span class="block">&amp; Aqiqah</span>
+        <span class="block">{{ wedding.childName }}</span>
+      </h1>
       <div class="my-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs tracking-[0.1em] md:justify-start">
         <span>{{ wedding.weekday }}</span><span class="h-4 w-px bg-teal/30" aria-hidden="true"></span><time :datetime="wedding.date">{{ wedding.dateLabel }}</time>
       </div>

@@ -19,9 +19,9 @@ onUnmounted(() => { if (timer) clearInterval(timer) })
 <template>
   <section class="bg-teal py-14 text-paper sm:py-16" aria-labelledby="countdown-title">
     <div class="page-shell text-center">
-      <p class="eyebrow mb-4 text-paper/75">Every moment brings us closer</p>
-      <h2 id="countdown-title" class="font-display text-3xl sm:text-4xl">{{ remaining > 0 ? 'Counting down to forever' : 'Our forever has begun' }}</h2>
-      <div class="countdown-grid mx-auto mt-9 grid max-w-xl grid-cols-4" role="timer" aria-label="Time remaining until the wedding">
+      <p class="eyebrow mb-4 text-paper/75">Menanti kehadiran anda</p>
+      <h2 id="countdown-title" class="font-display text-3xl sm:text-4xl">{{ remaining > 0 ? 'Menghitung hari ke majlis' : 'Hari majlis telah tiba' }}</h2>
+      <div class="countdown-grid mx-auto mt-9 grid max-w-xl grid-cols-4" role="timer" aria-label="Time remaining until the celebration">
         <div v-for="unit in units" :key="unit.label" class="border-r border-paper/20 px-2 last:border-r-0 sm:px-5">
           <span class="countdown-number block font-display leading-none tabular-nums">{{ String(unit.value).padStart(2, '0') }}</span>
           <span class="mt-3 block text-[9px] uppercase tracking-[0.15em] text-paper/75 sm:text-[10px]">{{ unit.label }}</span>

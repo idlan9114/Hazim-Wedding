@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { wedding } from '../../config/wedding'
 import WeddingIcon from './WeddingIcon.vue'
-import venuePhoto from '../../assets/images/kuasa kaseh.jpg'
 </script>
 
 <template>
   <section id="venue" class="page-shell pb-20 sm:pb-24" aria-labelledby="venue-title">
     <div class="venue-panel mx-auto grid max-w-4xl overflow-hidden border border-teal/20 bg-mist/40 md:grid-cols-[0.85fr_1.15fr]">
-      <div class="relative h-60 overflow-hidden border-b border-teal/15 md:h-auto md:border-r md:border-b-0">
-        <img :src="venuePhoto" alt="Kuasa Kaseh Kota Masai event hall entrance and sign" width="399" height="501" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover object-[center_55%]" />
+      <div class="flex min-h-60 flex-col items-center justify-center gap-5 border-b border-teal/15 p-8 text-center text-teal md:border-r md:border-b-0">
+        <WeddingIcon name="pin" :size="56" />
+        <p class="font-display text-2xl">{{ wedding.venue.name }}</p>
+        <p class="eyebrow">Seremban, Negeri Sembilan</p>
       </div>
       <div class="p-7 sm:p-10">
         <p class="eyebrow mb-4" lang="ms">Tempat majlis</p>
